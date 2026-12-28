@@ -1,0 +1,32 @@
+$ python3 scripts/demo_scenario.py
+GATEWAY=http://127.0.0.1:8080
+[OK ] gateway /healthz -> 200
+[OK ] GET /products -> 200
+[OK ] POST /sales/orders -> 201
+[OK ] новый заказ status=new (получено new)
+[OK ] стоимость рассчитана сервером: 580.00
+[OK ] клиент в ответе только псевдонимизированным ключом
+[OK ] POST /sales/orders/654/reserve -> 200
+[OK ] первый резерв создан (created=true)
+[OK ] повторный резерв идемпотентен (created=false)
+[OK ] число резервных строк не изменилось
+[OK ] резерв без X-Internal-Token -> 401 (получено 401)
+[OK ] вебхук с неверной подписью -> 401 (получено 401)
+[OK ] вебхук failed -> payment_failed (200, payment_failed)
+[OK ] резерв освобождён при отказе оплаты
+[OK ] статус заказа в БД: payment_failed
+[OK ] POST /sales/orders (заказ 2) -> 201
+[OK ] резерв заказа 2 -> 200
+[OK ] вебхук succeeded -> 200
+[OK ] заказ оплачен и передан в исполнение: in_fulfillment
+[OK ] первая доставка вебхука не помечена duplicate
+[OK ] повтор вебхука -> duplicate=true ({'order_id': 655, 'status': 'in_fulfillment', 'duplicate': True})
+[OK ] статус заказа 2: in_fulfillment
+[OK ] задание сборки создано (status=created)
+[OK ] повторный PUT задания -> 200, тот же job_id=603
+[OK ] в fulfillment_db ровно одно задание на заказ
+[OK ] резерв по оплаченному заказу -> 409 (получено 409)
+[OK ] в истории статусов ровно одно событие created
+
+ДЕМО-СЦЕНАРИЙ ПРОЙДЕН
+{"order_failed_payment": 654, "order_paid": 655, "job_id": 603}

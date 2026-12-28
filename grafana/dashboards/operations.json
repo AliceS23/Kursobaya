@@ -1,0 +1,932 @@
+{
+  "uid": "ias-operations",
+  "title": "Склад, закупки и исполнение",
+  "description": "Дашборд 2 ИАС: утилизация, остатки, истекающие партии, план-факт закупок, SLA, свежесть ETL.",
+  "tags": [
+    "ias",
+    "flower-shop",
+    "operations"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "1m",
+  "time": {
+    "from": "now-3y",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "days",
+        "label": "Период, дней",
+        "type": "custom",
+        "query": "30 дней : 30, 90 дней : 90, 180 дней : 180, 365 дней : 365, 3 года (вся история) : 1095",
+        "options": [
+          {
+            "text": "30 дней",
+            "value": "30",
+            "selected": false
+          },
+          {
+            "text": "90 дней",
+            "value": "90",
+            "selected": false
+          },
+          {
+            "text": "180 дней",
+            "value": "180",
+            "selected": false
+          },
+          {
+            "text": "365 дней",
+            "value": "365",
+            "selected": false
+          },
+          {
+            "text": "3 года (вся история)",
+            "value": "1095",
+            "selected": true
+          }
+        ],
+        "current": {
+          "selected": true,
+          "text": "1095",
+          "value": "1095"
+        },
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "skipUrlSync": false
+      },
+      {
+        "name": "category",
+        "label": "Категория",
+        "type": "custom",
+        "query": "Все категории : all, Цветы : Цветы, Зелень : Зелень, Упаковка : Упаковка, Декор : Декор",
+        "options": [
+          {
+            "text": "Все категории",
+            "value": "all",
+            "selected": true
+          },
+          {
+            "text": "Цветы",
+            "value": "Цветы",
+            "selected": false
+          },
+          {
+            "text": "Зелень",
+            "value": "Зелень",
+            "selected": false
+          },
+          {
+            "text": "Упаковка",
+            "value": "Упаковка",
+            "selected": false
+          },
+          {
+            "text": "Декор",
+            "value": "Декор",
+            "selected": false
+          }
+        ],
+        "current": {
+          "selected": true,
+          "text": "Все категории",
+          "value": "all"
+        },
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Утилизация за период",
+      "description": "Списания / (приход + возвраты) × 100% в натуральных единицах; цель ≤ 5%.",
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT round(100.0 * abs(sumIf(quantity, type = 'write_off'))\n                         / nullIf(sumIf(quantity, type IN ('receipt', 'return')), 0), 2) AS utilization_pct\n            FROM ias.fact_inventory_movements FINAL\n            WHERE occurred_date >= today() - INTERVAL ${days} DAY AND ('${category}' = 'all' OR category = '${category}')",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 5
+              },
+              {
+                "color": "red",
+                "value": 8
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Стоимость остатков, ₽",
+      "description": "Текущий остаток (on_hand) × закупочная цена партии.",
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 5,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT round(sum(on_hand_qty * unit_cost), 0) AS stock_value\n            FROM ias.v_stock_balance\n            WHERE ('${category}' = 'all' OR category = '${category}')",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyRUB",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d4d7dc"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Партии, истекающие ≤ 3 дн.",
+      "description": "Партии с положительным остатком, срок годности которых истекает в ближайшие 3 дня.",
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 10,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT count() AS expiring_batches\n            FROM ias.v_expiring_batches\n            WHERE days_left BETWEEN 0 AND 3 AND ('${category}' = 'all' OR category = '${category}')",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "SLA передачи 2 ч, %",
+      "description": "Доля заказов, переданных курьеру не позднее 120 минут после оплаты; цель ≥ 95%.",
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 15,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT round(100.0 * avg(sla_2h_met), 1) AS sla_share\n            FROM ias.v_fulfillment_sla\n            WHERE paid_at >= now() - INTERVAL ${days} DAY AND handover_at IS NOT NULL",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Заданий в работе",
+      "description": "Задания сборки/доставки, ещё не переданные курьеру.",
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT count() AS active_jobs\n            FROM ias.fact_fulfillment FINAL\n            WHERE job_status IN ('created', 'assembling', 'packed')",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d4d7dc"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Утилизация по месяцам, %",
+      "description": "Доля списаний в поступлениях по месяцам (в единицах); фильтр по категории.",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "timeseries",
+          "editorType": "sql",
+          "rawSql": "SELECT toDateTime(toStartOfMonth(occurred_date)) AS time,\n                   round(100.0 * abs(sumIf(quantity, type = 'write_off'))\n                         / nullIf(sumIf(quantity, type IN ('receipt', 'return')), 0), 2) AS \"Утилизация, %\"\n            FROM ias.fact_inventory_movements FINAL\n            WHERE occurred_date >= today() - INTERVAL ${days} DAY AND ('${category}' = 'all' OR category = '${category}')\n            GROUP BY time\n            ORDER BY time",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "pointSize": 4,
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "SLA передачи курьеру по месяцам",
+      "description": "Доля передач в пределах 2 ч после оплаты (левая ось) и среднее время передачи в минутах (правая ось).",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "timeseries",
+          "editorType": "sql",
+          "rawSql": "SELECT toDateTime(toStartOfMonth(paid_at)) AS time,\n                   round(100.0 * avg(sla_2h_met), 1) AS \"Доля SLA 2 ч, %\",\n                   round(avg(handover_minutes), 1) AS \"Среднее время передачи, мин\"\n            FROM ias.v_fulfillment_sla\n            WHERE paid_at >= now() - INTERVAL ${days} DAY AND handover_at IS NOT NULL\n            GROUP BY time\n            ORDER BY time",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "pointSize": 4,
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Доля SLA 2 ч, %"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "left"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "%"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Среднее время передачи, мин"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "мин"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Закупки: план и факт, ₽",
+      "description": "Плановая стоимость закупок (planned_qty × unit_cost) и факт принятых партий (received_qty × unit_cost).",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "timeseries",
+          "editorType": "sql",
+          "rawSql": "SELECT toDateTime(toStartOfMonth(p.planned_at)) AS time,\n                   round(sum(p.planned_qty * p.unit_cost), 2) AS \"План, ₽\",\n                   round(sum(p.received_qty * p.unit_cost), 2) AS \"Факт, ₽\"\n            FROM (SELECT * FROM ias.fact_purchases FINAL WHERE planned_at IS NOT NULL) AS p\n            LEFT JOIN (SELECT material_id, category FROM ias.dim_material FINAL) AS m\n                   ON m.material_id = p.material_id\n            WHERE p.planned_at >= toDate(today() - INTERVAL ${days} DAY)\n              AND ('${category}' = 'all' OR m.category = '${category}')\n            GROUP BY time\n            ORDER BY time",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyRUB",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "pointSize": 4,
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "piechart",
+      "title": "Статусы заданий сборки",
+      "description": "Распределение заданий по текущему статусу (created → assembling → packed → handed_over → delivered / cancelled).",
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 12,
+        "y": 14
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT multiIf(\n                       job_status = 'created', 'Создано',\n                       job_status = 'assembling', 'Сборка',\n                       job_status = 'packed', 'Упаковано',\n                       job_status = 'handed_over', 'Передан курьеру',\n                       job_status = 'delivered', 'Доставлен',\n                       job_status = 'cancelled', 'Отменено',\n                       job_status) AS \"Статус задания\",\n                   count() AS \"Заданий\"\n            FROM ias.fact_fulfillment FINAL\n            GROUP BY job_status\n            ORDER BY count() DESC",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "displayLabels": [
+          "percent"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "barchart",
+      "title": "Причины списаний, ед.",
+      "description": "Объём списаний по причинам: истёк срок, повреждено, брак/качество.",
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 18,
+        "y": 14
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT multiIf(\n                       reason_code = 'expired', 'Истёк срок',\n                       reason_code = 'damaged', 'Повреждено',\n                       reason_code = 'quality', 'Брак / качество',\n                       reason_code IS NULL OR reason_code = '', 'Не указана',\n                       reason_code) AS \"Причина\",\n                   round(abs(sum(quantity)), 1) AS \"Списано, ед.\"\n            FROM ias.fact_inventory_movements FINAL\n            WHERE type = 'write_off' AND occurred_date >= today() - INTERVAL ${days} DAY AND ('${category}' = 'all' OR category = '${category}')\n            GROUP BY reason_code\n            ORDER BY sum(quantity) ASC",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xTickLabelRotation": 0,
+        "showValue": "auto",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Истекающие партии (≤ 14 дней)",
+      "description": "Партии с остатком и сроком годности в ближайшие 14 дней (или только что истёкшие).",
+      "gridPos": {
+        "h": 9,
+        "w": 14,
+        "x": 0,
+        "y": 23
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT material_name AS \"Материал\",\n                   category AS \"Категория\",\n                   batch_id AS \"Партия\",\n                   formatDateTime(expires_at, '%Y-%m-%d %H:%i') AS \"Годен до\",\n                   days_left AS \"Дней осталось\",\n                   round(on_hand_qty, 0) AS \"Остаток\",\n                   round(available_qty, 0) AS \"Доступно\"\n            FROM ias.v_expiring_batches\n            WHERE days_left BETWEEN -1 AND 14 AND on_hand_qty > 0 AND ('${category}' = 'all' OR category = '${category}')\n            ORDER BY days_left ASC\n            LIMIT 50",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "barchart",
+      "title": "ТОП-10 материалов по доступному остатку",
+      "description": "Доступный остаток = приход − расход − активные и подтверждённые резервы.",
+      "gridPos": {
+        "h": 9,
+        "w": 10,
+        "x": 14,
+        "y": 23
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT material_name AS \"Материал\", round(sum(available_qty), 0) AS \"Доступно, ед.\"\n            FROM ias.v_stock_by_material\n            WHERE ('${category}' = 'all' OR category = '${category}')\n            GROUP BY material_name\n            ORDER BY sum(available_qty) DESC\n            LIMIT 10",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xTickLabelRotation": 0,
+        "showValue": "auto",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Свежесть ETL (журнал запусков)",
+      "description": "По каждой сущности: статус последнего цикла, отметка времени последней загрузки с данными (rows_loaded > 0) и число строк. is_stale=1 — последний цикл завершился ошибкой или пропущен из-за разомкнутого Circuit Breaker.",
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 32
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT multiIf(source = 'sales', 'Продажи (sales)',\n                           source = 'stock', 'Склад (stock)',\n                           source = 'fulfillment', 'Исполнение (fulfillment)',\n                           source) AS \"Источник\",\n                   multiIf(entity = 'customers', 'Клиенты',\n                           entity = 'products', 'Товары',\n                           entity = 'orders', 'Заказы',\n                           entity = 'materials', 'Материалы',\n                           entity = 'batches', 'Партии',\n                           entity = 'movements', 'Движения',\n                           entity = 'reservations', 'Резервы',\n                           entity = 'status-history', 'История статусов',\n                           entity = 'jobs', 'Задания',\n                           entity) AS \"Сущность\",\n                   multiIf(last_status = 'ok', 'Успешно',\n                           last_status = 'failed', 'Ошибка',\n                           last_status = 'skipped_circuit_open', 'Пропущено (Circuit Breaker)',\n                           last_status) AS \"Статус\",\n                   formatDateTime(last_finished_at, '%Y-%m-%d %H:%i:%s') AS \"Проверено\",\n                   if(is_stale = 1, 'Да', 'Нет') AS \"Устарело\",\n                   formatDateTime(last_data_load_at, '%Y-%m-%d %H:%i') AS \"Последняя загрузка данных\",\n                   last_data_rows AS \"Строк загружено\"\n            FROM ias.v_etl_freshness\n            ORDER BY source, entity",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "fields": ""
+        }
+      }
+    }
+  ]
+}

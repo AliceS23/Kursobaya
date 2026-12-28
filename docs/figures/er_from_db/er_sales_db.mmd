@@ -1,0 +1,49 @@
+erDiagram
+    customers {
+        integer customer_id PK
+        text segment
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    order_items {
+        integer order_item_id PK
+        integer order_id FK
+        integer product_id FK
+        integer quantity
+        numeric unit_price
+        numeric discount_amount
+        text custom_note
+        timestamptz updated_at
+    }
+    orders {
+        integer order_id PK
+        integer customer_id FK
+        text channel
+        text status
+        text payment_id
+        timestamptz paid_at
+        timestamptz refund_at
+        numeric total_amount
+        timestamptz promised_from
+        timestamptz promised_to
+        smallint nps_score
+        timestamptz feedback_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    products {
+        integer product_id PK
+        text name
+        text category
+        text season
+        numeric price
+        integer published_qty
+        timestamptz published_at
+        integer template_id
+        timestamptz updated_at
+    }
+    orders ||--o{ order_items : "order_id"
+    products ||--o{ order_items : "product_id"
+    customers ||--o{ orders : "customer_id"
+    %% Внешние ссылки (не FK PostgreSQL, проверяются через API):
+    %% products.template_id -> fulfillment_db.bouquet_templates.template_id

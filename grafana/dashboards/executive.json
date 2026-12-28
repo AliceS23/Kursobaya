@@ -1,0 +1,730 @@
+{
+  "uid": "ias-executive",
+  "title": "Руководитель — продажи и клиенты",
+  "description": "Дашборд 1 ИАС цветочного онлайн-магазина: выручка, заказы, каналы, ТОП-товары, NPS, RFM.",
+  "tags": [
+    "ias",
+    "flower-shop",
+    "executive"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "1m",
+  "time": {
+    "from": "now-3y",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "days",
+        "label": "Период, дней",
+        "type": "custom",
+        "query": "30 дней : 30, 90 дней : 90, 180 дней : 180, 365 дней : 365, 3 года (вся история) : 1095",
+        "options": [
+          {
+            "text": "30 дней",
+            "value": "30",
+            "selected": false
+          },
+          {
+            "text": "90 дней",
+            "value": "90",
+            "selected": false
+          },
+          {
+            "text": "180 дней",
+            "value": "180",
+            "selected": false
+          },
+          {
+            "text": "365 дней",
+            "value": "365",
+            "selected": false
+          },
+          {
+            "text": "3 года (вся история)",
+            "value": "1095",
+            "selected": true
+          }
+        ],
+        "current": {
+          "selected": true,
+          "text": "1095",
+          "value": "1095"
+        },
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "skipUrlSync": false
+      },
+      {
+        "name": "channel",
+        "label": "Канал",
+        "type": "custom",
+        "query": "Все каналы : all, Сайт : site, Мобильное приложение : mobile_app, Мессенджер : messenger, Телефон : phone",
+        "options": [
+          {
+            "text": "Все каналы",
+            "value": "all",
+            "selected": true
+          },
+          {
+            "text": "Сайт",
+            "value": "site",
+            "selected": false
+          },
+          {
+            "text": "Мобильное приложение",
+            "value": "mobile_app",
+            "selected": false
+          },
+          {
+            "text": "Мессенджер",
+            "value": "messenger",
+            "selected": false
+          },
+          {
+            "text": "Телефон",
+            "value": "phone",
+            "selected": false
+          }
+        ],
+        "current": {
+          "selected": true,
+          "text": "Все каналы",
+          "value": "all"
+        },
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Выручка за период",
+      "description": "Сумма line_amount по завершённым заказам за выбранный период.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT sum(line_amount) AS revenue\n            FROM ias.fact_sales FINAL\n            WHERE order_status = 'completed' AND order_date >= today() - INTERVAL ${days} DAY AND ('${channel}' = 'all' OR channel = '${channel}')",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyRUB",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d4d7dc"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Заказы (завершённые)",
+      "description": "Число уникальных заказов в статусе completed.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT uniqExact(order_id) AS orders\n            FROM ias.fact_sales FINAL\n            WHERE order_status = 'completed' AND order_date >= today() - INTERVAL ${days} DAY AND ('${channel}' = 'all' OR channel = '${channel}')",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d4d7dc"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Средний чек",
+      "description": "",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT sum(line_amount) / nullIf(uniqExact(order_id), 0) AS avg_order_value\n            FROM ias.fact_sales FINAL\n            WHERE order_status = 'completed' AND order_date >= today() - INTERVAL ${days} DAY AND ('${channel}' = 'all' OR channel = '${channel}')",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyRUB",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d4d7dc"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "NPS за период",
+      "description": "NPS = 100 × (доля сторонников 9–10 − доля критиков 0–6); по ответам за период (все каналы).",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT round(100.0 * (toInt64(countIf(nps_score >= 9)) - toInt64(countIf(nps_score <= 6)))\n                         / nullIf(count(), 0), 1) AS nps\n            FROM ias.fact_nps FINAL\n            WHERE order_date >= today() - INTERVAL ${days} DAY\n              AND (nps_score IS NOT NULL)",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#d4d7dc"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Выручка и заказы по месяцам",
+      "description": "Динамика выручки (line_amount) и числа заказов по месяцам; выручка — левая ось, заказы — правая.",
+      "gridPos": {
+        "h": 9,
+        "w": 15,
+        "x": 0,
+        "y": 5
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "timeseries",
+          "editorType": "sql",
+          "rawSql": "SELECT toDateTime(toStartOfMonth(order_date)) AS time,\n                   round(sum(line_amount), 2) AS \"Выручка, ₽\",\n                   uniqExact(order_id) AS \"Заказы, шт.\"\n            FROM ias.fact_sales FINAL\n            WHERE order_status = 'completed' AND order_date >= today() - INTERVAL ${days} DAY AND ('${channel}' = 'all' OR channel = '${channel}')\n            GROUP BY time\n            ORDER BY time",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyRUB",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "pointSize": 4,
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Выручка, ₽"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "left"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "Выручка, ₽"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Заказы, шт."
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "Заказы, шт."
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "piechart",
+      "title": "Доля каналов по выручке",
+      "description": "Распределение выручки по каналам продаж: Сайт, Мобильное приложение, Мессенджер, Телефон.",
+      "gridPos": {
+        "h": 9,
+        "w": 9,
+        "x": 15,
+        "y": 5
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT c.channel_title AS \"Канал\",\n                   round(sum(f.line_amount), 2) AS \"Выручка, ₽\"\n            FROM (SELECT * FROM ias.fact_sales FINAL\n                  WHERE order_status = 'completed' AND order_date >= today() - INTERVAL ${days} DAY AND ('${channel}' = 'all' OR channel = '${channel}')) AS f\n            LEFT JOIN (SELECT * FROM ias.dim_channel FINAL) AS c ON c.channel = f.channel\n            GROUP BY c.channel_title\n            ORDER BY sum(f.line_amount) DESC",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyRUB"
+        },
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "displayLabels": [
+          "percent"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "ТОП-10 товаров по выручке",
+      "description": "Топ-10 товаров по сумме продаж за период.",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT any(p.name) AS \"Товар\",\n                   round(sum(f.line_amount), 2) AS \"Выручка, ₽\"\n            FROM (SELECT * FROM ias.fact_sales FINAL\n                  WHERE order_status = 'completed' AND order_date >= today() - INTERVAL ${days} DAY AND ('${channel}' = 'all' OR channel = '${channel}')) AS f\n            LEFT JOIN (SELECT * FROM ias.dim_product FINAL) AS p ON p.product_id = f.product_id\n            GROUP BY f.product_id\n            ORDER BY sum(f.line_amount) DESC\n            LIMIT 10",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyRUB",
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xTickLabelRotation": 0,
+        "showValue": "auto",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "NPS по месяцам",
+      "description": "NPS и число ответов по месяцам (все каналы).",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 14
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "timeseries",
+          "editorType": "sql",
+          "rawSql": "SELECT toDateTime(month) AS time,\n                   nps AS \"NPS\",\n                   responses AS \"Ответов\",\n                   promoters AS \"Сторонники (9–10)\",\n                   detractors AS \"Критики (0–6)\"\n            FROM ias.v_nps_summary\n            WHERE month >= toStartOfMonth(today() - INTERVAL ${days} DAY)\n            ORDER BY month",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "pointSize": 4,
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "piechart",
+      "title": "RFM-сегменты клиентов",
+      "description": "Текущий RFM-снимок за всю историю (5-балльная шкала R/F/M): Чемпионы, Лояльные, Обычные, Перспективные, Под риском, Спящие.",
+      "gridPos": {
+        "h": 8,
+        "w": 9,
+        "x": 0,
+        "y": 24
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT segment AS \"Сегмент\", count() AS \"Клиентов\"\n            FROM ias.v_rfm\n            GROUP BY segment\n            ORDER BY count() DESC",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "displayLabels": [
+          "percent"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Заказы по статусам",
+      "description": "Распределение заказов по статусам за период; суммы — на уровне заказа (total_amount).",
+      "gridPos": {
+        "h": 8,
+        "w": 15,
+        "x": 9,
+        "y": 24
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse-ias"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse-ias"
+          },
+          "queryType": "table",
+          "editorType": "sql",
+          "rawSql": "SELECT multiIf(\n                       order_status = 'new', 'Новый',\n                       order_status = 'reserved', 'Зарезервирован',\n                       order_status = 'payment_failed', 'Отказ оплаты',\n                       order_status = 'paid_pending_fulfillment', 'Оплачен, ожидает сборки',\n                       order_status = 'in_fulfillment', 'В сборке и доставке',\n                       order_status = 'completed', 'Завершён',\n                       order_status = 'cancelled', 'Отменён',\n                       order_status = 'refunded', 'Возврат',\n                       order_status) AS \"Статус\",\n                   count() AS \"Заказов\",\n                   round(sum(total_amount), 2) AS \"Сумма, ₽\"\n            FROM ias.dim_order FINAL\n            WHERE order_date >= today() - INTERVAL ${days} DAY AND ('${channel}' = 'all' OR channel = '${channel}')\n            GROUP BY order_status\n            ORDER BY count() DESC",
+          "intervalFactor": 1,
+          "pluginVersion": "4.26.0"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "fields": ""
+        }
+      }
+    }
+  ]
+}

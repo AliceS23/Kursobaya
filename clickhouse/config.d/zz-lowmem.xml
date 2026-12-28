@@ -1,0 +1,13 @@
+<clickhouse>
+    <!-- Ограничения под учебную ВМ (4 ГБ RAM): ClickHouse не должен вытеснять остальные контейнеры.
+         Базовое потребление сервера ~530 МБ (бинарник + служебные структуры), поэтому лимит
+         выставлен с запасом на запросы. -->
+    <max_server_memory_usage>1073741824</max_server_memory_usage>
+    <max_concurrent_queries>20</max_concurrent_queries>
+    <mark_cache_size>33554432</mark_cache_size>
+    <uncompressed_cache_size>0</uncompressed_cache_size>
+    <logger>
+        <level>warning</level>
+        <console>1</console>
+    </logger>
+</clickhouse>

@@ -1,0 +1,14 @@
+$ sudo docker compose exec -T etl python -m etl.main --once
+2026-12-27 18:26:39,032 INFO etl.main: ETL starting: gateway=http://gateway clickhouse=clickhouse:8123 db=ias interval=180s
+2026-12-27 18:26:39,951 INFO etl.pipeline: etl sales.customers: ok (fetched=0 loaded=0) 
+2026-12-27 18:26:40,060 INFO etl.pipeline: etl sales.products: ok (fetched=0 loaded=0) 
+2026-12-27 18:26:40,555 INFO etl.pipeline: etl sales.orders: ok (fetched=2 loaded=4) dim_order=2, fact_sales=2, fact_nps=0
+2026-12-27 18:26:40,643 INFO etl.pipeline: etl stock.materials: ok (fetched=0 loaded=0) 
+2026-12-27 18:26:40,717 INFO etl.pipeline: etl stock.batches: ok (fetched=0 loaded=0) dim_batch=0, dim_supplier=0, fact_purchases=0
+2026-12-27 18:26:40,785 INFO etl.pipeline: etl stock.movements: ok (fetched=0 loaded=0) fact_inventory_movements=0, fact_purchases_refresh=0
+2026-12-27 18:26:40,958 INFO etl.pipeline: etl stock.reservations: ok (fetched=8 loaded=8) 
+2026-12-27 18:26:41,126 INFO etl.pipeline: etl fulfillment.status-history: ok (fetched=1 loaded=1) 
+2026-12-27 18:26:41,425 INFO etl.pipeline: etl fulfillment.jobs: ok (fetched=1 loaded=1) 
+2026-12-27 18:26:41,511 INFO etl.pipeline: run 20261227T182639869938Z finished: 9 ok, 0 not ok
+/app/etl/transform.py:31: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  return pd.to_datetime(series, utc=True, errors="coerce")

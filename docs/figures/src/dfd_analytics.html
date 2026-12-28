@@ -1,0 +1,84 @@
+<!doctype html><html lang='ru'><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;background:#fff}svg{display:block}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760">
+<rect x="0" y="0" width="900" height="760" fill="#ffffff"/>
+<rect x="20" y="20" width="270" height="74" rx="10" ry="10" fill="#D9EAF7" fill-opacity="1.0" stroke="#3D6B99" stroke-width="1.6"/>
+<text x="155.0" y="44" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="15.5" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">AC-01. Продажи</text>
+<text x="155.0" y="69" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">и клиенты · sales_db</text>
+<rect x="315" y="20" width="270" height="74" rx="10" ry="10" fill="#D9EAF7" fill-opacity="1.0" stroke="#3D6B99" stroke-width="1.6"/>
+<text x="450.0" y="44" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="15.5" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">AC-02. Склад</text>
+<text x="450.0" y="69" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">и закупки · stock_db</text>
+<rect x="610" y="20" width="270" height="74" rx="10" ry="10" fill="#D9EAF7" fill-opacity="1.0" stroke="#3D6B99" stroke-width="1.6"/>
+<text x="745.0" y="44" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="15.5" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">AC-03. Сборка</text>
+<text x="745.0" y="69" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">и доставка · fulfillment_db</text>
+<rect x="20" y="140" width="860" height="62" rx="10" ry="10" fill="#E5E0F2" fill-opacity="1.0" stroke="#6B5B95" stroke-width="1.8"/>
+<text x="450.0" y="161" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="16.5" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">AC-04. API-шлюз (hub-and-spoke)</text>
+<text x="450.0" y="184" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">/api/v1/sales/*  ·  /api/v1/stock/*  ·  /api/v1/fulfillment/*</text>
+<path d="M 155.0 94.0 L 155.0 132.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="155.0,140.0 150.5,130.0 159.5,130.0" fill="#596A78"/>
+<rect x="71.4" y="103.9" width="167.3" height="16.2" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="155.0" y="112" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">заказы, клиенты, каталог</text>
+<path d="M 450.0 94.0 L 450.0 132.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="450.0,140.0 445.5,130.0 454.5,130.0" fill="#596A78"/>
+<rect x="363.0" y="103.9" width="174.0" height="16.2" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="450.0" y="112" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">партии, остатки, движения</text>
+<path d="M 745.0 94.0 L 745.0 132.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="745.0,140.0 740.5,130.0 749.5,130.0" fill="#596A78"/>
+<rect x="664.7" y="103.9" width="160.6" height="16.2" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="745.0" y="112" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">задания, статусы, сроки</text>
+<rect x="290" y="262" width="320" height="90" rx="10" ry="10" fill="#D9EAF7" fill-opacity="1.0" stroke="#3D6B99" stroke-width="1.8"/>
+<text x="450.0" y="285" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">Пакетный ETL</text>
+<text x="450.0" y="306" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">Python + pandas</text>
+<text x="450.0" y="325" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">cursor · updated_since · until</text>
+<text x="450.0" y="341" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">чекпоинт в ias.etl_state</text>
+<path d="M 350.0 202.0 L 350.0 254.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="350.0,262.0 345.5,252.0 354.5,252.0" fill="#596A78"/>
+<rect x="255.3" y="228.2" width="89.7" height="15.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="342" y="236" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="end" dominant-baseline="middle">JSON-страницы</text>
+<path d="M 550.0 262.0 L 550.0 210.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="550.0,202.0 554.5,212.0 545.5,212.0" fill="#596A78"/>
+<rect x="555.0" y="228.2" width="83.3" height="15.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="558" y="236" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">GET + cursor</text>
+<rect x="20" y="262" width="230" height="90" rx="10" ry="10" fill="#F3F4F6" fill-opacity="1.0" stroke="#7B8794" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="135.0" y="283" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">Retry (tenacity)</text>
+<text x="135.0" y="305" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">3 попытки, 0.5 → 1 → 2 с</text>
+<text x="135.0" y="323" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">Retry-After для 429;</text>
+<text x="135.0" y="340" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">4xx — без повтора</text>
+<rect x="650" y="262" width="230" height="90" rx="10" ry="10" fill="#F3F4F6" fill-opacity="1.0" stroke="#7B8794" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="765.0" y="283" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">Circuit Breaker</text>
+<text x="765.0" y="305" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">3 сбоя → open 30 с →</text>
+<text x="765.0" y="323" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">half-open → closed;</text>
+<text x="765.0" y="340" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">по каждому источнику</text>
+<path d="M 250.0 307.0 L 282.0 307.0" fill="none" stroke="#7B8794" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polygon points="290.0,307.0 280.0,311.5 280.0,302.5" fill="#7B8794"/>
+<path d="M 610.0 307.0 L 642.0 307.0" fill="none" stroke="#7B8794" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polygon points="650.0,307.0 640.0,311.5 640.0,302.5" fill="#7B8794"/>
+<rect x="239.0" y="287.2" width="62.0" height="13.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="270.0" y="294" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">использует</text>
+<rect x="599.0" y="287.2" width="62.0" height="13.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="630.0" y="294" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">использует</text>
+<rect x="290" y="432" width="320" height="92" rx="10" ry="10" fill="#DFF0EA" fill-opacity="1.0" stroke="#4A8A73" stroke-width="1.8"/>
+<text x="450.0" y="455" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">DWH / витрины</text>
+<text x="450.0" y="476" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">ClickHouse, БД ias</text>
+<text x="450.0" y="495" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">8 измерений · 7 фактов · v_*</text>
+<text x="450.0" y="511" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">ReplacingMergeTree · FINAL</text>
+<path d="M 450.0 352.0 L 450.0 424.0" fill="none" stroke="#596A78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="450.0,432.0 445.5,422.0 454.5,422.0" fill="#596A78"/>
+<rect x="455.0" y="392.2" width="205.6" height="15.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="458" y="400" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">идемпотентная загрузка (upsert)</text>
+<rect x="290" y="590" width="320" height="90" rx="10" ry="10" fill="#D9EAF7" fill-opacity="1.0" stroke="#3D6B99" stroke-width="1.8"/>
+<text x="450.0" y="613" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">AC-05. ИАС</text>
+<text x="450.0" y="634" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">аналитика и прогноз</text>
+<text x="450.0" y="653" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">2 дашборда Grafana, grafana_ro</text>
+<text x="450.0" y="669" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">RFM · NPS · утилизация · SLA · план-факт</text>
+<path d="M 370.0 524.0 L 370.0 582.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="370.0,590.0 365.5,580.0 374.5,580.0" fill="#596A78"/>
+<rect x="322.0" y="554.6" width="43.0" height="14.9" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="362" y="562" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="end" dominant-baseline="middle">SELECT</text>
+<path d="M 530.0 590.0 L 530.0 532.0" fill="none" stroke="#7B8794" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<polygon points="530.0,524.0 534.5,534.0 525.5,534.0" fill="#7B8794"/>
+<rect x="535.0" y="554.9" width="82.4" height="14.2" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="538" y="562" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="start" dominant-baseline="middle">FINAL-запросы</text>
+<rect x="20" y="696" width="860" height="52" rx="8" ry="8" fill="#FFFFFF" fill-opacity="1.0" stroke="#596A78" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="34" y="714" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">Прямой SQL к операционным БД исключён — только REST API через шлюз; контракты версионированы (/api/v1, /api/v2).</text>
+<text x="34" y="733" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="start" dominant-baseline="middle">Сбой одного источника не блокирует остальные: breaker + is_stale в v_etl_freshness.</text>
+</svg>
+</body></html>

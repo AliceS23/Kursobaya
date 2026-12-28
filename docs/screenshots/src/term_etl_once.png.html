@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0d1117}
+body{width:1748px}
+.win{width:1748px;background:#0d1117;border-radius:10px;overflow:hidden;
+      box-shadow:0 0 0 1px #30363d;font-family:'DejaVu Sans Mono','Liberation Mono',monospace;font-size:13px;line-height:1.42}
+.bar{height:34px;background:#161b22;border-bottom:1px solid #30363d;display:flex;align-items:center;padding:0 14px;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%}
+.d1{background:#ff5f56} .d2{background:#ffbd2e} .d3{background:#27c93f}
+.ttl{margin-left:12px;color:#8b949e;font-size:12px;font-family:'Liberation Sans',Arial,sans-serif}
+.body{padding:16px 22px 22px 22px}
+.line{white-space:pre;color:#c9d1d9;min-height:20px}
+.cmd{color:#7ee787;font-weight:bold}
+.ok{color:#3fb950}
+.err{color:#f85149}
+.cb{color:#d2a8ff}
+.sep{color:#8b949e}
+.out{color:#c9d1d9}
+</style></head><body>
+<div class="win">
+  <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  <span class="ttl">Цикл ETL: python -m etl.main --once</span></div>
+  <div class="body"><div class="line cmd">$ sudo docker compose exec -T etl python -m etl.main --once</div><div class="line out">2026-12-27 18:26:39,032 INFO etl.main: ETL starting: gateway=http://gateway clickhouse=clickhouse:8123 db=ias interval=180s</div><div class="line out">2026-12-27 18:26:39,951 INFO etl.pipeline: etl sales.customers: ok (fetched=0 loaded=0) </div><div class="line out">2026-12-27 18:26:40,060 INFO etl.pipeline: etl sales.products: ok (fetched=0 loaded=0) </div><div class="line out">2026-12-27 18:26:40,555 INFO etl.pipeline: etl sales.orders: ok (fetched=2 loaded=4) dim_order=2, fact_sales=2, fact_nps=0</div><div class="line out">2026-12-27 18:26:40,643 INFO etl.pipeline: etl stock.materials: ok (fetched=0 loaded=0) </div><div class="line out">2026-12-27 18:26:40,717 INFO etl.pipeline: etl stock.batches: ok (fetched=0 loaded=0) dim_batch=0, dim_supplier=0, fact_purchases=0</div><div class="line out">2026-12-27 18:26:40,785 INFO etl.pipeline: etl stock.movements: ok (fetched=0 loaded=0) fact_inventory_movements=0, fact_purchases_refresh=0</div><div class="line out">2026-12-27 18:26:40,958 INFO etl.pipeline: etl stock.reservations: ok (fetched=8 loaded=8) </div><div class="line out">2026-12-27 18:26:41,126 INFO etl.pipeline: etl fulfillment.status-history: ok (fetched=1 loaded=1) </div><div class="line out">2026-12-27 18:26:41,425 INFO etl.pipeline: etl fulfillment.jobs: ok (fetched=1 loaded=1) </div><div class="line out">2026-12-27 18:26:41,511 INFO etl.pipeline: run 20261227T182639869938Z finished: 9 ok, 0 not ok</div><div class="line out">/app/etl/transform.py:31: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format</div><div class="line out">.</div><div class="line out">  return pd.to_datetime(series, utc=True, errors=&quot;coerce&quot;)</div></div>
+</div>
+</body></html>

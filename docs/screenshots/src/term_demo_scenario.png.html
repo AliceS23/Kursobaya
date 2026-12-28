@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0d1117}
+body{width:910px}
+.win{width:910px;background:#0d1117;border-radius:10px;overflow:hidden;
+      box-shadow:0 0 0 1px #30363d;font-family:'DejaVu Sans Mono','Liberation Mono',monospace;font-size:13px;line-height:1.42}
+.bar{height:34px;background:#161b22;border-bottom:1px solid #30363d;display:flex;align-items:center;padding:0 14px;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%}
+.d1{background:#ff5f56} .d2{background:#ffbd2e} .d3{background:#27c93f}
+.ttl{margin-left:12px;color:#8b949e;font-size:12px;font-family:'Liberation Sans',Arial,sans-serif}
+.body{padding:16px 22px 22px 22px}
+.line{white-space:pre;color:#c9d1d9;min-height:20px}
+.cmd{color:#7ee787;font-weight:bold}
+.ok{color:#3fb950}
+.err{color:#f85149}
+.cb{color:#d2a8ff}
+.sep{color:#8b949e}
+.out{color:#c9d1d9}
+</style></head><body>
+<div class="win">
+  <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  <span class="ttl">Демо-сценарий: ключевой сценарий раздела 8 ПЗ</span></div>
+  <div class="body"><div class="line cmd">$ python3 scripts/demo_scenario.py</div><div class="line out">GATEWAY=http://127.0.0.1:8080</div><div class="line ok">[OK ] gateway /healthz -&gt; 200</div><div class="line ok">[OK ] GET /products -&gt; 200</div><div class="line ok">[OK ] POST /sales/orders -&gt; 201</div><div class="line ok">[OK ] новый заказ status=new (получено new)</div><div class="line ok">[OK ] стоимость рассчитана сервером: 580.00</div><div class="line ok">[OK ] клиент в ответе только псевдонимизированным ключом</div><div class="line ok">[OK ] POST /sales/orders/654/reserve -&gt; 200</div><div class="line ok">[OK ] первый резерв создан (created=true)</div><div class="line ok">[OK ] повторный резерв идемпотентен (created=false)</div><div class="line ok">[OK ] число резервных строк не изменилось</div><div class="line ok">[OK ] резерв без X-Internal-Token -&gt; 401 (получено 401)</div><div class="line ok">[OK ] вебхук с неверной подписью -&gt; 401 (получено 401)</div><div class="line ok">[OK ] вебхук failed -&gt; payment_failed (200, payment_failed)</div><div class="line ok">[OK ] резерв освобождён при отказе оплаты</div><div class="line ok">[OK ] статус заказа в БД: payment_failed</div><div class="line ok">[OK ] POST /sales/orders (заказ 2) -&gt; 201</div><div class="line ok">[OK ] резерв заказа 2 -&gt; 200</div><div class="line ok">[OK ] вебхук succeeded -&gt; 200</div><div class="line ok">[OK ] заказ оплачен и передан в исполнение: in_fulfillment</div><div class="line ok">[OK ] первая доставка вебхука не помечена duplicate</div><div class="line ok">[OK ] повтор вебхука -&gt; duplicate=true ({&#x27;order_id&#x27;: 655, &#x27;status&#x27;: &#x27;in_fulfillment&#x27;, &#x27;duplicate&#x27;: True}</div><div class="line ok">)</div><div class="line ok">[OK ] статус заказа 2: in_fulfillment</div><div class="line ok">[OK ] задание сборки создано (status=created)</div><div class="line ok">[OK ] повторный PUT задания -&gt; 200, тот же job_id=603</div><div class="line ok">[OK ] в fulfillment_db ровно одно задание на заказ</div><div class="line ok">[OK ] резерв по оплаченному заказу -&gt; 409 (получено 409)</div><div class="line ok">[OK ] в истории статусов ровно одно событие created</div><div class="line out">&nbsp;</div><div class="line ok">ДЕМО-СЦЕНАРИЙ ПРОЙДЕН</div><div class="line out">{&quot;order_failed_payment&quot;: 654, &quot;order_paid&quot;: 655, &quot;job_id&quot;: 603}</div></div>
+</div>
+</body></html>

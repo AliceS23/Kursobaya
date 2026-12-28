@@ -1,0 +1,9 @@
+$ sudo docker compose ps --format '{{.Name}}\t{{.Status}}'
+flower-clickhouse	Up 2 hours (healthy)
+flower-etl	Up 2 minutes
+flower-fulfillment	Up 2 hours (healthy)
+flower-gateway	Up 53 minutes (healthy)
+flower-grafana	Up 3 minutes
+flower-postgres	Up 2 hours (healthy)
+flower-sales	Up About a minute (healthy)
+flower-stock	Up 2 hours (healthy)

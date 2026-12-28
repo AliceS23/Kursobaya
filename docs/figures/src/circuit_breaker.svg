@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<rect x="0" y="0" width="900" height="600" fill="#ffffff"/>
+<rect x="30" y="235" width="210" height="112" rx="14" ry="14" fill="#DFF0EA" fill-opacity="1.0" stroke="#4A8A73" stroke-width="2.0"/>
+<text x="135.0" y="265" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#4A8A73" text-anchor="middle" dominant-baseline="middle">CLOSED</text>
+<text x="135.0" y="300.68" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">вызовы выполняются;</text>
+<text x="135.0" y="317.32" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">успех сбрасывает счётчик</text>
+<rect x="560" y="40" width="210" height="112" rx="14" ry="14" fill="#FBE3E3" fill-opacity="1.0" stroke="#B4463F" stroke-width="2.0"/>
+<text x="665.0" y="70" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#B4463F" text-anchor="middle" dominant-baseline="middle">OPEN</text>
+<text x="665.0" y="105.68" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">вызовы не выполняются:</text>
+<text x="665.0" y="122.32000000000001" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">CircuitOpenError</text>
+<rect x="560" y="400" width="210" height="112" rx="14" ry="14" fill="#FFF3D6" fill-opacity="1.0" stroke="#9A7B1F" stroke-width="2.0"/>
+<text x="665.0" y="430" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="bold" font-style="normal" fill="#9A7B1F" text-anchor="middle" dominant-baseline="middle">HALF-OPEN</text>
+<text x="665.0" y="465.68" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">пропускается один</text>
+<text x="665.0" y="482.32" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">пробный запрос</text>
+<path d="M 240.0 291.0 L 412.0 291.0 Q 420.0 291.0 420.0 283.0 L 420.0 104.0 Q 420.0 96.0 428.0 96.0 L 552.0 96.0" fill="none" stroke="#B4463F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="560.0,96.0 550.0,100.5 550.0,91.5" fill="#B4463F"/>
+<rect x="257.8" y="268.2" width="144.3" height="17.6" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="330" y="277" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">3 исчерпанных цикла</text>
+<text x="330" y="305" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="middle" dominant-baseline="middle">failure_threshold = 3</text>
+<path d="M 70.0 235.0 L 70.0 201.0 Q 70.0 193.0 78.0 193.0 L 202.0 193.0 Q 210.0 193.0 210.0 201.0 L 210.0 235.0" fill="none" stroke="#4A8A73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="210.0,235.0 205.5,225.0 214.5,225.0" fill="#4A8A73"/>
+<rect x="67.0" y="168.6" width="146.0" height="16.9" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="140" y="177" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#4A8A73" text-anchor="middle" dominant-baseline="middle">успех → failures = 0</text>
+<path d="M 665.0 152.0 L 665.0 392.0" fill="none" stroke="#9A7B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="665.0,400.0 660.5,390.0 669.5,390.0" fill="#9A7B1F"/>
+<rect x="484.6" y="255.2" width="173.4" height="17.6" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="655.0" y="264.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="end" dominant-baseline="middle">recovery_timeout = 30 с</text>
+<text x="655.0" y="286.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">(пробный запрос разрешён)</text>
+<path d="M 560.0 456.0 L 143.0 456.0 Q 135.0 456.0 135.0 448.0 L 135.0 355.0" fill="none" stroke="#4A8A73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="135.0,347.0 139.5,357.0 130.5,357.0" fill="#4A8A73"/>
+<rect x="276.9" y="433.2" width="166.2" height="17.6" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="360" y="442" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">пробный запрос успешен</text>
+<path d="M 770.0 456.0 L 797.0 456.0 Q 805.0 456.0 805.0 448.0 L 805.0 104.0 Q 805.0 96.0 797.0 96.0 L 778.0 96.0" fill="none" stroke="#B4463F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="770.0,96.0 780.0,91.5 780.0,100.5" fill="#B4463F"/>
+<rect x="696.0" y="191.6" width="104.0" height="16.9" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="797" y="200.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="end" dominant-baseline="middle">пробный запрос</text>
+<rect x="724.0" y="213.6" width="76.0" height="16.9" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="797" y="222.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="end" dominant-baseline="middle">не успешен</text>
+<rect x="30" y="530" width="840" height="58" rx="8" ry="8" fill="#FFFFFF" fill-opacity="1.0" stroke="#596A78" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="44" y="550" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">Учитываются только ошибки связности: timeout, HTTP 429/5xx (retry исчерпан). 4xx — не сбой связности.</text>
+<text x="44" y="571" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="start" dominant-baseline="middle">Breaker — отдельно по каждому источнику (sales, stock, fulfillment); переходы пишутся в ias.etl_cb_events.</text>
+</svg>

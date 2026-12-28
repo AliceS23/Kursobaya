@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0d1117}
+body{width:760px}
+.win{width:760px;background:#0d1117;border-radius:10px;overflow:hidden;
+      box-shadow:0 0 0 1px #30363d;font-family:'DejaVu Sans Mono','Liberation Mono',monospace;font-size:14px;line-height:1.42}
+.bar{height:34px;background:#161b22;border-bottom:1px solid #30363d;display:flex;align-items:center;padding:0 14px;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%}
+.d1{background:#ff5f56} .d2{background:#ffbd2e} .d3{background:#27c93f}
+.ttl{margin-left:12px;color:#8b949e;font-size:12px;font-family:'Liberation Sans',Arial,sans-serif}
+.body{padding:16px 22px 22px 22px}
+.line{white-space:pre;color:#c9d1d9;min-height:20px}
+.cmd{color:#7ee787;font-weight:bold}
+.ok{color:#3fb950}
+.err{color:#f85149}
+.cb{color:#d2a8ff}
+.sep{color:#8b949e}
+.out{color:#c9d1d9}
+</style></head><body>
+<div class="win">
+  <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  <span class="ttl">Состав стенда: docker compose ps</span></div>
+  <div class="body"><div class="line cmd">$ sudo docker compose ps --format &#x27;{{.Name}}\t{{.Status}}&#x27;</div><div class="line out">flower-clickhouse	Up 2 hours (healthy)</div><div class="line out">flower-etl	Up 2 minutes</div><div class="line out">flower-fulfillment	Up 2 hours (healthy)</div><div class="line out">flower-gateway	Up 53 minutes (healthy)</div><div class="line out">flower-grafana	Up 3 minutes</div><div class="line out">flower-postgres	Up 2 hours (healthy)</div><div class="line out">flower-sales	Up About a minute (healthy)</div><div class="line out">flower-stock	Up 2 hours (healthy)</div></div>
+</div>
+</body></html>

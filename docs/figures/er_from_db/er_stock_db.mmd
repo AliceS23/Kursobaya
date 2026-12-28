@@ -1,0 +1,48 @@
+erDiagram
+    batches {
+        integer batch_id PK
+        integer material_id FK
+        text supplier_ref
+        text purchase_ref
+        numeric planned_qty
+        date planned_at
+        numeric unit_cost
+        timestamptz received_at
+        timestamptz expires_at
+        text quality_status
+        text location
+        numeric last_temperature
+        numeric last_humidity
+        timestamptz inspected_at
+        timestamptz updated_at
+    }
+    inventory_movements {
+        integer movement_id PK
+        integer batch_id FK
+        text type
+        numeric quantity
+        text reason_code
+        timestamptz occurred_at
+        timestamptz updated_at
+    }
+    materials {
+        integer material_id PK
+        text name
+        text unit
+        text category
+        timestamptz updated_at
+    }
+    reservations {
+        integer reservation_id PK
+        integer batch_id FK
+        integer order_id
+        numeric quantity
+        text status
+        timestamptz expires_at
+        timestamptz updated_at
+    }
+    materials ||--o{ batches : "material_id"
+    batches ||--o{ inventory_movements : "batch_id"
+    batches ||--o{ reservations : "batch_id"
+    %% Внешние ссылки (не FK PostgreSQL, проверяются через API):
+    %% reservations.order_id -> sales_db.orders.order_id

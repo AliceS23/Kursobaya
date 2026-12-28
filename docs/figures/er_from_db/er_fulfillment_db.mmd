@@ -1,0 +1,41 @@
+erDiagram
+    bouquet_templates {
+        integer template_id PK
+        text name
+        text version
+        timestamptz updated_at
+    }
+    fulfillment_jobs {
+        integer job_id PK
+        integer order_id
+        text status
+        text custom_note
+        timestamptz assembled_at
+        timestamptz packed_at
+        timestamptz handover_at
+        timestamptz delivered_at
+        text courier_ref
+        text courier_type
+        text route_ref
+        text tracking_ref
+        timestamptz updated_at
+    }
+    fulfillment_status_history {
+        integer history_id PK
+        integer job_id FK
+        text status
+        timestamptz changed_at
+        timestamptz updated_at
+    }
+    template_components {
+        integer component_id PK
+        integer template_id FK
+        integer material_id
+        numeric quantity
+        timestamptz updated_at
+    }
+    fulfillment_jobs ||--o{ fulfillment_status_history : "job_id"
+    bouquet_templates ||--o{ template_components : "template_id"
+    %% Внешние ссылки (не FK PostgreSQL, проверяются через API):
+    %% fulfillment_jobs.order_id -> sales_db.orders.order_id
+    %% template_components.material_id -> stock_db.materials.material_id

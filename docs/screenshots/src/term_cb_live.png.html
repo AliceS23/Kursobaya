@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0d1117}
+body{width:1055px}
+.win{width:1055px;background:#0d1117;border-radius:10px;overflow:hidden;
+      box-shadow:0 0 0 1px #30363d;font-family:'DejaVu Sans Mono','Liberation Mono',monospace;font-size:13px;line-height:1.42}
+.bar{height:34px;background:#161b22;border-bottom:1px solid #30363d;display:flex;align-items:center;padding:0 14px;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%}
+.d1{background:#ff5f56} .d2{background:#ffbd2e} .d3{background:#27c93f}
+.ttl{margin-left:12px;color:#8b949e;font-size:12px;font-family:'Liberation Sans',Arial,sans-serif}
+.body{padding:16px 22px 22px 22px}
+.line{white-space:pre;color:#c9d1d9;min-height:20px}
+.cmd{color:#7ee787;font-weight:bold}
+.ok{color:#3fb950}
+.err{color:#f85149}
+.cb{color:#d2a8ff}
+.sep{color:#8b949e}
+.out{color:#c9d1d9}
+</style></head><body>
+<div class="win">
+  <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  <span class="ttl">Живая проверка Circuit Breaker</span></div>
+  <div class="body"><div class="line cmd">$ sudo bash scripts/demo_circuit_breaker.sh</div><div class="line out">1) Останавливаю sales (недоступность источника)</div><div class="line out">2) Запускаю 8 циклов ETL: порог=3, окно=8с, шаг=3с</div><div class="line out">3) Жду два первых цикла с недоступным sales (первый идёт до ~35 с)...</div><div class="line out">4) Возвращаю sales</div><div class="line out">5) Результат (таблица по циклам):</div><div class="line out">&nbsp;</div><div class="line cb">цикл breaker   sales                            stock   fulfill   ok/не ok</div><div class="line sep">----------------------------------------------------------------------</div><div class="line out">1    open      failed x3                        ok x4   ok x2     6/3</div><div class="line out">2    open      skipped_circuit_open x3          ok x4   ok x2     6/3</div><div class="line out">3    open      failed, skipped_circuit_open x2  ok x4   ok x2     6/3</div><div class="line out">4    open      skipped_circuit_open x3          ok x4   ok x2     6/3</div><div class="line out">5    closed    ok x3                            ok x4   ok x2     9/0</div><div class="line out">6    closed    ok x3                            ok x4   ok x2     9/0</div><div class="line out">7    closed    ok x3                            ok x4   ok x2     9/0</div><div class="line out">8    closed    ok x3                            ok x4   ok x2     9/0</div><div class="line out">&nbsp;</div><div class="line ok">История состояний breaker-а по циклам: 1:open -&gt; 2:open -&gt; 3:open -&gt; 4:open -&gt; 5:closed -&gt; 6:closed -&gt; 7:closed -&gt; 8:close</div><div class="line ok">d</div><div class="line out">&nbsp;</div><div class="line out">6) Журнал событий breaker-а (ClickHouse, ias.etl_cb_events):</div><div class="line out">2026-12-27 19:18:26	sales	half_open-&gt;closed	probe succeeded</div><div class="line out">2026-12-27 19:18:26	sales	open-&gt;half_open	recovery_timeout=8.0s elapsed, probe allowed</div><div class="line out">2026-12-27 19:18:18	sales	half_open-&gt;open	probe failed: TemporaryHTTPError</div></div>
+</div>
+</body></html>

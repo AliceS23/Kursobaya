@@ -1,0 +1,206 @@
+name: flower-ias
+
+x-app-env: &app-env
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+  PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET}
+  CUSTOMER_HMAC_SECRET: ${CUSTOMER_HMAC_SECRET}
+  STOCK_URL: http://stock:8002
+  FULFILLMENT_URL: http://fulfillment:8003
+  HTTP_TIMEOUT: "3.0"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: flower-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SALES_DB_PASSWORD: ${SALES_DB_PASSWORD}
+      STOCK_DB_PASSWORD: ${STOCK_DB_PASSWORD}
+      FULFILLMENT_DB_PASSWORD: ${FULFILLMENT_DB_PASSWORD}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - max_connections=60
+      - -c
+      - work_mem=4MB
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./db/sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    ports:
+      - "127.0.0.1:5432:5432"
+    mem_limit: 384m
+    restart: unless-stopped
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    container_name: flower-clickhouse
+    environment:
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+      CLICKHOUSE_ETL_PASSWORD: ${CLICKHOUSE_ETL_PASSWORD}
+      CLICKHOUSE_RO_PASSWORD: ${CLICKHOUSE_RO_PASSWORD}
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./clickhouse/config.d/zz-lowmem.xml:/etc/clickhouse-server/config.d/zz-lowmem.xml:ro
+      - ./clickhouse/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping | grep -q Ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 15s
+    ports:
+      - "127.0.0.1:8123:8123"
+      - "127.0.0.1:9000:9000"
+    mem_limit: 1024m
+    restart: unless-stopped
+
+  sales:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: flower-sales
+    command: ["uvicorn", "app.sales.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql://sales_user:${SALES_DB_PASSWORD}@postgres:5432/sales_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2).status == 200 else 1)\""]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+    mem_limit: 160m
+    restart: unless-stopped
+
+  stock:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: flower-stock
+    command: ["uvicorn", "app.stock.main:app", "--host", "0.0.0.0", "--port", "8002", "--workers", "1"]
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql://stock_user:${STOCK_DB_PASSWORD}@postgres:5432/stock_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2).status == 200 else 1)\""]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+    mem_limit: 160m
+    restart: unless-stopped
+
+  fulfillment:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: flower-fulfillment
+    command: ["uvicorn", "app.fulfillment.main:app", "--host", "0.0.0.0", "--port", "8003", "--workers", "1"]
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql://fulfillment_user:${FULFILLMENT_DB_PASSWORD}@postgres:5432/fulfillment_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=2).status == 200 else 1)\""]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+    mem_limit: 160m
+    restart: unless-stopped
+
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: flower-gateway
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      sales:
+        condition: service_healthy
+      stock:
+        condition: service_healthy
+      fulfillment:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz | grep -q ok"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    mem_limit: 48m
+    restart: unless-stopped
+
+  etl:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: flower-etl
+    command: ["python", "-m", "etl.main"]
+    environment:
+      GATEWAY_URL: http://gateway
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: "8123"
+      CLICKHOUSE_USER: etl_user
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_ETL_PASSWORD}
+      CLICKHOUSE_DATABASE: ias
+      ETL_PAGE_SIZE: "100"
+      ETL_REQUEST_TIMEOUT: "3"
+      ETL_MAX_ATTEMPTS: "3"
+      CB_FAILURE_THRESHOLD: "3"
+      CB_RECOVERY_TIMEOUT: "30"
+      ETL_INTERVAL_SECONDS: ${ETL_INTERVAL_SECONDS:-180}
+    depends_on:
+      gateway:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    mem_limit: 384m
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: flower-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_INSTALL_PLUGINS: grafana-clickhouse-datasource
+      GF_PLUGINS_PREINSTALL_DISABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/executive.json
+      CLICKHOUSE_RO_PASSWORD: ${CLICKHOUSE_RO_PASSWORD}
+    volumes:
+      - grafanadata:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    mem_limit: 320m
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  chdata:
+  grafanadata:

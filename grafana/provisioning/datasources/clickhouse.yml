@@ -1,0 +1,21 @@
+apiVersion: 1
+
+datasources:
+  - name: ClickHouse IAS
+    type: grafana-clickhouse-datasource
+    uid: clickhouse-ias
+    access: proxy
+    isDefault: true
+    editable: false
+    jsonData:
+      host: clickhouse
+      port: 8123
+      protocol: http
+      secure: false
+      username: grafana_ro
+      defaultDatabase: ias
+      dialTimeout: 10
+      queryTimeout: 30
+      validateSql: false
+    secureJsonData:
+      password: ${CLICKHOUSE_RO_PASSWORD}

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<rect x="0" y="0" width="1400" height="900" fill="#ffffff"/>
+<rect x="50" y="50" width="370" height="132" rx="8" ry="8" fill="#D9EAF7" fill-opacity="1.0" stroke="#596A78" stroke-width="1.6"/>
+<path d="M 58 50 L 412 50 Q 420 50 420 58 L 420 84 L 50 84 L 50 58 Q 50 50 58 50 Z" fill="#BCD7EE" stroke="#596A78" stroke-width="1.2"/>
+<text x="235.0" y="67.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">customers (sales_db)</text>
+<text x="58" y="95.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#1F4E79" text-anchor="start" dominant-baseline="middle">PK</text>
+<text x="104" y="95.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" font-style="normal" fill="#111827" text-anchor="start" dominant-baseline="middle">customer_id</text>
+<text x="412" y="95.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="51" y1="106" x2="419" y2="106" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="117.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">segment</text>
+<text x="412" y="117.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="51" y1="128" x2="419" y2="128" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="139.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">created_at</text>
+<text x="412" y="139.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="51" y1="150" x2="419" y2="150" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="161.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">updated_at</text>
+<text x="412" y="161.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<rect x="940" y="50" width="420" height="242" rx="8" ry="8" fill="#D9EAF7" fill-opacity="1.0" stroke="#596A78" stroke-width="1.6"/>
+<path d="M 948 50 L 1352 50 Q 1360 50 1360 58 L 1360 84 L 940 84 L 940 58 Q 940 50 948 50 Z" fill="#BCD7EE" stroke="#596A78" stroke-width="1.2"/>
+<text x="1150.0" y="67.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">products (sales_db)</text>
+<text x="948" y="95.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#1F4E79" text-anchor="start" dominant-baseline="middle">PK</text>
+<text x="994" y="95.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" font-style="normal" fill="#111827" text-anchor="start" dominant-baseline="middle">product_id</text>
+<text x="1352" y="95.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="941" y1="106" x2="1359" y2="106" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="117.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">name</text>
+<text x="1352" y="117.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="941" y1="128" x2="1359" y2="128" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="139.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">category</text>
+<text x="1352" y="139.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="941" y1="150" x2="1359" y2="150" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="161.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">season</text>
+<text x="1352" y="161.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="941" y1="172" x2="1359" y2="172" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="183.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">price</text>
+<text x="1352" y="183.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">NUMERIC(10,2)</text>
+<line x1="941" y1="194" x2="1359" y2="194" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="205.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">published_qty</text>
+<text x="1352" y="205.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="941" y1="216" x2="1359" y2="216" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="227.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">published_at</text>
+<text x="1352" y="227.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="941" y1="238" x2="1359" y2="238" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="948" y="249.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#9C5A12" text-anchor="start" dominant-baseline="middle">внеш</text>
+<text x="994" y="249.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">template_id</text>
+<text x="1352" y="249.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="941" y1="260" x2="1359" y2="260" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="271.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">updated_at</text>
+<text x="1352" y="271.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<rect x="50" y="300" width="440" height="352" rx="8" ry="8" fill="#D9EAF7" fill-opacity="1.0" stroke="#596A78" stroke-width="1.6"/>
+<path d="M 58 300 L 482 300 Q 490 300 490 308 L 490 334 L 50 334 L 50 308 Q 50 300 58 300 Z" fill="#BCD7EE" stroke="#596A78" stroke-width="1.2"/>
+<text x="270.0" y="317.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">orders (sales_db)</text>
+<text x="58" y="345.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#1F4E79" text-anchor="start" dominant-baseline="middle">PK</text>
+<text x="104" y="345.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" font-style="normal" fill="#111827" text-anchor="start" dominant-baseline="middle">order_id</text>
+<text x="482" y="345.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="51" y1="356" x2="489" y2="356" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="58" y="367.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#6B4FA0" text-anchor="start" dominant-baseline="middle">FK</text>
+<text x="104" y="367.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">customer_id</text>
+<text x="482" y="367.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="51" y1="378" x2="489" y2="378" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="389.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">channel</text>
+<text x="482" y="389.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="51" y1="400" x2="489" y2="400" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="411.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">status</text>
+<text x="482" y="411.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="51" y1="422" x2="489" y2="422" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="433.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">payment_id</text>
+<text x="482" y="433.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="51" y1="444" x2="489" y2="444" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="455.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">paid_at</text>
+<text x="482" y="455.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="51" y1="466" x2="489" y2="466" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="477.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">refund_at</text>
+<text x="482" y="477.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="51" y1="488" x2="489" y2="488" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="499.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">total_amount</text>
+<text x="482" y="499.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">NUMERIC(12,2)</text>
+<line x1="51" y1="510" x2="489" y2="510" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="521.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">promised_from</text>
+<text x="482" y="521.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="51" y1="532" x2="489" y2="532" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="543.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">promised_to</text>
+<text x="482" y="543.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="51" y1="554" x2="489" y2="554" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="565.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">nps_score</text>
+<text x="482" y="565.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">SMALLINT</text>
+<line x1="51" y1="576" x2="489" y2="576" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="587.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">feedback_at</text>
+<text x="482" y="587.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="51" y1="598" x2="489" y2="598" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="609.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">created_at</text>
+<text x="482" y="609.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<line x1="51" y1="620" x2="489" y2="620" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="104" y="631.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">updated_at</text>
+<text x="482" y="631.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<rect x="940" y="420" width="420" height="220" rx="8" ry="8" fill="#D9EAF7" fill-opacity="1.0" stroke="#596A78" stroke-width="1.6"/>
+<path d="M 948 420 L 1352 420 Q 1360 420 1360 428 L 1360 454 L 940 454 L 940 428 Q 940 420 948 420 Z" fill="#BCD7EE" stroke="#596A78" stroke-width="1.2"/>
+<text x="1150.0" y="437.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle" dominant-baseline="middle">order_items (sales_db)</text>
+<text x="948" y="465.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#1F4E79" text-anchor="start" dominant-baseline="middle">PK</text>
+<text x="994" y="465.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" font-style="normal" fill="#111827" text-anchor="start" dominant-baseline="middle">order_item_id</text>
+<text x="1352" y="465.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="941" y1="476" x2="1359" y2="476" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="948" y="487.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#6B4FA0" text-anchor="start" dominant-baseline="middle">FK</text>
+<text x="994" y="487.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">order_id</text>
+<text x="1352" y="487.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="941" y1="498" x2="1359" y2="498" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="948" y="509.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#6B4FA0" text-anchor="start" dominant-baseline="middle">FK</text>
+<text x="994" y="509.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">product_id</text>
+<text x="1352" y="509.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="941" y1="520" x2="1359" y2="520" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="531.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">quantity</text>
+<text x="1352" y="531.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">INTEGER</text>
+<line x1="941" y1="542" x2="1359" y2="542" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="553.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">unit_price</text>
+<text x="1352" y="553.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">NUMERIC(10,2)</text>
+<line x1="941" y1="564" x2="1359" y2="564" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="575.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">discount_amount</text>
+<text x="1352" y="575.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">NUMERIC(12,2)</text>
+<line x1="941" y1="586" x2="1359" y2="586" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="597.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">custom_note</text>
+<text x="1352" y="597.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TEXT</text>
+<line x1="941" y1="608" x2="1359" y2="608" stroke="#C5D3DE" stroke-width="0.6"/>
+<text x="994" y="619.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">updated_at</text>
+<text x="1352" y="619.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#52606D" text-anchor="end" dominant-baseline="middle">TIMESTAMPTZ</text>
+<path d="M 250.0 182.0 L 250.0 300.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="236.0" y="204.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" fill="#596A78" text-anchor="middle" dominant-baseline="middle">1</text>
+<text x="236.0" y="278.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" fill="#596A78" text-anchor="middle" dominant-baseline="middle">N</text>
+<path d="M 490.0 345.0 L 682.0 345.0 Q 690.0 345.0 690.0 353.0 L 690.0 479.0 Q 690.0 487.0 698.0 487.0 L 940.0 487.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="512.0" y="359.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" fill="#596A78" text-anchor="middle" dominant-baseline="middle">1</text>
+<text x="668.0" y="359.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" fill="#596A78" text-anchor="middle" dominant-baseline="middle">N</text>
+<path d="M 1320.0 292.0 L 1320.0 420.0" fill="none" stroke="#596A78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1306.0" y="314.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" fill="#596A78" text-anchor="middle" dominant-baseline="middle">1</text>
+<text x="1306.0" y="398.0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" font-style="normal" fill="#596A78" text-anchor="middle" dominant-baseline="middle">N</text>
+<text x="940" y="310" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#9C5A12" text-anchor="start" dominant-baseline="middle">▲ template_id → fulfillment_db.bouquet_templates (внешняя ссылка)</text>
+<rect x="50" y="790" width="1310" height="82" rx="8" ry="8" fill="#FFFFFF" fill-opacity="1.0" stroke="#596A78" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="62" y="806" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" font-style="normal" fill="#52606D" text-anchor="start" dominant-baseline="middle">Примечания</text>
+<text x="64" y="818" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">• FK действуют только внутри sales_db; template_id — внешняя ссылка на fulfillment_db (проверяется через API, сквозных FK между БД нет).</text>
+<text x="64" y="844" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#1F2937" text-anchor="start" dominant-baseline="middle">• Поля updated_at используются для инкрементальной выгрузки ETL (курсор (updated_at, id)); ограничения CHECK/UNIQUE — в db/sql/sales_schema.sql.</text>
+</svg>

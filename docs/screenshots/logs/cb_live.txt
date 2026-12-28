@@ -1,0 +1,24 @@
+$ sudo bash scripts/demo_circuit_breaker.sh
+1) Останавливаю sales (недоступность источника)
+2) Запускаю 8 циклов ETL: порог=3, окно=8с, шаг=3с
+3) Жду два первых цикла с недоступным sales (первый идёт до ~35 с)...
+4) Возвращаю sales
+5) Результат (таблица по циклам):
+
+цикл breaker   sales                            stock   fulfill   ok/не ok
+----------------------------------------------------------------------
+1    open      failed x3                        ok x4   ok x2     6/3
+2    open      skipped_circuit_open x3          ok x4   ok x2     6/3
+3    open      failed, skipped_circuit_open x2  ok x4   ok x2     6/3
+4    open      skipped_circuit_open x3          ok x4   ok x2     6/3
+5    closed    ok x3                            ok x4   ok x2     9/0
+6    closed    ok x3                            ok x4   ok x2     9/0
+7    closed    ok x3                            ok x4   ok x2     9/0
+8    closed    ok x3                            ok x4   ok x2     9/0
+
+История состояний breaker-а по циклам: 1:open -> 2:open -> 3:open -> 4:open -> 5:closed -> 6:closed -> 7:closed -> 8:closed
+
+6) Журнал событий breaker-а (ClickHouse, ias.etl_cb_events):
+2026-12-27 19:18:26	sales	half_open->closed	probe succeeded
+2026-12-27 19:18:26	sales	open->half_open	recovery_timeout=8.0s elapsed, probe allowed
+2026-12-27 19:18:18	sales	half_open->open	probe failed: TemporaryHTTPError
